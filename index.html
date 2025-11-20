@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Form Validation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+        .valid {
+            color: #10b981;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+</head>
+
+<body>
+    <div class="w-full max-w-lg p-8 bg-white shadow-xl rounded-xl m-4">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 text-center">User Validation</h1>
+        
+        <form id="myForm" action="YOUR_FORMSPREE_ENDPOINT" method="POST" class="space-y-6">
+            
+            <div class="fieldset">
+                <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name:</label>
+                <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    placeholder="John Doe"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out"
+                >
+            </div>
+            
+            <div class="fieldset">
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address:</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email"
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out"
+                >
+            </div>
+
+            <div class="fieldset">
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password:</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password"
+                    placeholder="Minimum 6 characters"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out"
+                >
+            </div>
+
+            <div class="flex items-start">
+                <div class="flex items-center h-5">
+                    <input id="terms" name="terms" type="checkbox" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded">
+                </div>
+                <div class="ml-3 text-sm">
+                    <label for="terms" class="font-medium text-gray-700">I agree to the <a href="#" class="text-blue-600 hover:text-blue-800">Terms and Conditions</a></label>
+                </div>
+            </div>
+
+            <div id="form-message" class="text-center text-sm font-medium"></div>
+
+            <button 
+                type="submit" 
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg shadow-md transition duration-200 ease-in-out transform hover:scale-[1.01] focus:outline-none focus:ring-4 focus:ring-blue-500 focus:ring-opacity-50"
+            >
+                Create Account
+            </button>
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#myForm").validate({
+                rules: {
+                    name: {
+                        required: true,
+                        minlength: 2
+                    },
+                    email: {
+                        required: true,
+                        email: true
+                    },
+                    password: {
+                        required: true,
+                        minlength: 6
+                    },
+                    terms: {
+                        required: true
+                    }
+                },
+                messages: {
+                    name: {
+                        required: "Please enter your full name.",
+                        minlength: "Your name must consist of at least 2 characters."
+                    },
+                    email: {
+                        required: "Please enter your email address.",
+                        email: "Please enter a valid email address (e.g., user@domain.com)."
+                    },
+                    password: {
+                        required: "Please provide a password.",
+                        minlength: "Your password must be at least 6 characters long."
+                    },
+                    terms: "You must accept the terms and conditions."
+                },
+                
+                highlight: function(element) {
+                    $(element).removeClass('border-gray-300 border-green-500 focus:border-blue-500').addClass('border-red-500');
+                },
+                
+                unhighlight: function(element) {
+                    $(element).removeClass('border-gray-300 border-red-500 focus:border-blue-500').addClass('border-green-500');
+                },
+                
+                errorPlacement: function(error, element) {
+                    error.insertAfter(element);
+                },
+
+                submitHandler: function (form) {
+                    const messageContainer = $('#form-message');
+                    messageContainer.removeClass('text-red-500').addClass('text-yellow-600').text('Submitting form...');
+                    
+                    setTimeout(function() {
+                        messageContainer.removeClass('text-yellow-600').addClass('text-emerald-600 font-semibold').text('Success! Your account has been registered.');
+                        form.reset();
+                        
+                        setTimeout(function() {
+                            messageContainer.text('');
+                        }, 5000);
+
+                    }, 1500);
+
+                    return false;
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
